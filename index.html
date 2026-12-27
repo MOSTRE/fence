@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence — a one-loop puzzle</title>
+<meta name="description" content="A small Slitherlink puzzle you can play in the browser. Draw one closed loop so every number matches the lines around it.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Fence</h1>
+      <p class="tagline">A one-loop puzzle. Draw a single closed line around the numbers.</p>
+    </div>
+    <div class="meta">
+      <span id="timer" title="Time on this puzzle">0:00</span>
+      <span id="best" class="muted">best —</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="sizes" role="group" aria-label="Grid size">
+      <button type="button" data-size="5">5×5</button>
+      <button type="button" data-size="7">7×7</button>
+      <button type="button" data-size="9">9×9</button>
+    </div>
+    <div class="actions">
+      <button type="button" id="undo">Undo</button>
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="share">Share</button>
+      <button type="button" id="new" class="primary">New puzzle</button>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <canvas id="board" aria-label="Puzzle board. Tap an edge to draw a line, tap again to cross it out."></canvas>
+  </div>
+
+  <p id="status" class="status" aria-live="polite">Every number shows how many of its four sides are lines. Tap an edge to draw, tap again to cross it out, tap again to clear. Right-click crosses out in one go.</p>
+
+  <footer>
+    <p>Rules: one closed loop, no crossings, no branches. Every number counts the lines on its four sides. Each puzzle has exactly one answer.</p>
+    <p><a href="https://github.com/MOSTRE/fence">Source on GitHub</a></p>
+  </footer>
+</main>
+<script src="fence.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
